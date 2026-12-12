@@ -7,7 +7,9 @@ const Car = require("../models/Car");
 const CARS_SEED = require("../data/carsSeed");
 const { hashPassword } = require("../utils/auth");
 
-const DATA_DIR = path.join(__dirname, "..", "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "automart-data")
+  : path.join(__dirname, "..", "data");
 const USERS_FILE = path.join(DATA_DIR, "users.json");
 
 function isMongoConnected() {
