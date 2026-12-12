@@ -8,7 +8,8 @@ import type {
 } from "../types";
 
 const API_BASE =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "http://localhost:5000";
+  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ||
+  (import.meta.env.PROD ? "" : "http://localhost:5000");
 
 async function parseJsonResponse<T>(res: Response): Promise<T> {
   const data = await res.json().catch(() => ({}));
